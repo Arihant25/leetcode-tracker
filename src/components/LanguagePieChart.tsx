@@ -1,5 +1,5 @@
 import React from 'react';
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 
 interface LanguagePieChartProps {
   data: { [key: string]: number };
@@ -39,7 +39,7 @@ const LanguagePieChart: React.FC<LanguagePieChartProps> = ({ data }) => {
             <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
           ))}
         </Pie>
-        <Tooltip />
+        {/* Tooltip removed */}
         {/* Removed Legend */}
       </PieChart>
     </ResponsiveContainer>

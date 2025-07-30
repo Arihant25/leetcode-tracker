@@ -1,5 +1,5 @@
 import React from 'react';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from 'recharts';
 import { format, startOfWeek, startOfMonth, addDays, addWeeks, addMonths, differenceInDays } from 'date-fns';
 import useIsMobile from '@/lib/useIsMobile';
 
@@ -7,28 +7,6 @@ interface TimeLineChartProps {
   data: { [key: string]: number };
   dataKey: string;
 }
-
-interface CustomTooltipProps {
-  active?: boolean;
-  payload?: Array<{
-    value: number;
-    name: string;
-    color: string;
-  }>;
-  label?: string;
-}
-
-const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
-  if (active && payload && payload.length) {
-    return (
-      <div className="p-2 bg-background border border-border rounded-lg shadow-lg">
-        <p className="label">{`${label} : ${payload[0].value}`}</p>
-      </div>
-    );
-  }
-
-  return null;
-};
 
 const TimeLineChart: React.FC<TimeLineChartProps> = ({ data, dataKey }) => {
   const isMobile = useIsMobile();
@@ -117,7 +95,6 @@ const TimeLineChart: React.FC<TimeLineChartProps> = ({ data, dataKey }) => {
           interval={isMobile ? Math.ceil(chartData.length / 5) : 'preserveStartEnd'}
         />
         <YAxis fontSize={isMobile ? 10 : 12} />
-        <Tooltip content={<CustomTooltip />} />
         <Area type="monotone" dataKey={dataKey} stroke="#8884d8" fillOpacity={1} fill="url(#colorUv)" />
       </AreaChart>
     </ResponsiveContainer>

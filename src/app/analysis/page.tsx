@@ -139,7 +139,7 @@ export default function AnalysisPage() {
           <CardContent className="p-6">
             <h3 className="text-lg font-semibold mb-2">{t("profile_tags_distribution")}</h3>
             {Object.entries(problemStats.tagsDistribution).length > 0 ? (
-              <CustomBarChart data={problemStats.tagsDistribution} dataKey="count" />
+              <CustomBarChart data={problemStats.tagsDistribution} dataKey="count" showTooltip={true} />
             ) : (
               <p>{t("profile_no_tags_data")}</p>
             )}
